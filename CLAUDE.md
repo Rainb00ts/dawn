@@ -1,6 +1,6 @@
 # Dawn
 
-A personal calendar app, live at https://dawn-bfa3d.web.app (Firebase project `dawn-bfa3d`, free plan). Plain HTML, CSS and JavaScript: no build step and no packages. It also has to work when `index.html` is opened straight from a folder (`file://`), so scripts are classic scripts, not modules.
+A calendar app, live at https://rainb00ts.github.io/dawn/. GitHub Pages publishes the `main` branch of this public repo, so anything merged into `main` goes live. Accounts and syncing use the Firebase project `dawn-bfa3d` (free plan). Other apps share the `rainb00ts.github.io` address, so never clear storage or caches that are not Dawn's, and keep paths relative. Plain HTML, CSS and JavaScript: no build step and no packages. It also has to work when `index.html` is opened straight from a folder (`file://`), so scripts are classic scripts, not modules.
 
 ## Files
 - `index.html`: the page, icons and windows
