@@ -1,0 +1,17 @@
+rules_version = '2';
+
+// Each account can only open its own calendar. Everything else is closed.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /calendars/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['data', 'rev', 'updatedAt']) && d.data is string && d.data.size() < 900000 && d.rev is int;
+      }
+      allow read, delete: if mine();
+      allow create: if mine() && valid() && request.resource.data.rev == 1;
+      allow update: if mine() && valid() && request.resource.data.rev == resource.data.rev + 1;
+    }
+  }
+}

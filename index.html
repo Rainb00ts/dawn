@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dawn</title>
+<meta name="theme-color" content="#0b1b33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dawn">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23FFC93C' d='M6 20a14 14 0 0 1 28 0z'/%3E%3Cg fill='%231E88E5'%3E%3Crect x='6' y='23' width='28' height='5' rx='2.5'/%3E%3Crect x='12' y='31' width='16' height='5' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Urbanist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.4"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.4"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.4"/></g></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><path fill="currentColor" d="M8 2.5a1 1 0 0 1 1 1V4h6v-.5a1 1 0 1 1 2 0V4a3.5 3.5 0 0 1 3.5 3.5V8h-17v-.500A3.500 3.500 0 0 1 7 4v-.5a1 1 0 0 1 1-1zM3.500 10h17v7a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M7 4h10a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm.7 4.300a1 1 0 0 0-1.200 1.600l3.700 2.900a3 3 0 0 0 3.600 0l3.700-2.900a1 1 0 1 0-1.200-1.600l-3.700 2.900a1 1 0 0 1-1.200 0z"/></symbol>
+  <symbol id="i-todo" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zm4.700 5.600a1.100 1.100 0 0 0-1.560 0l-4.540 4.540-1.740-1.740a1.100 1.100 0 0 0-1.560 1.560l2.520 2.520a1.100 1.100 0 0 0 1.560 0l5.320-5.320a1.100 1.100 0 0 0 0-1.560z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="m6 12.500 4 4 8-8.500"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M12 2.800v18.400M16.800 7.900C16 6.300 14.300 5.500 12 5.500c-2.800 0-4.700 1.300-4.700 3.200 0 4.500 9.700 2.100 9.700 6.600 0 2-2 3.200-5 3.200-2.500 0-4.400-.9-5.200-2.600"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12.700 2.300c.6 3.500 6.300 5.900 6.300 12a7 7 0 0 1-14 0c0-2.800 1.400-4.800 2.900-6.200.2 1.500.8 2.500 1.700 2.900-.1-3.500.8-6.500 3.100-8.700zM12 13.200c-1.600 1.300-2.400 2.300-2.400 3.500a2.400 2.400 0 0 0 4.800 0c0-1.200-.8-2.200-2.400-3.500z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5zm0 6a1 1 0 0 0 0 2h8a1 1 0 1 0 0-2zm0 4.500a1 1 0 0 0 0 2h5a1 1 0 1 0 0-2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="12" r="2"/><circle cx="5" cy="18" r="2"/></g><path stroke="currentColor" stroke-width="2.600" stroke-linecap="round" d="M11 6h9M11 12h9M11 18h9"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="5" d="M12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10z"/><path stroke="currentColor" stroke-width="3.600" stroke-linecap="round" d="M12 4v1M12 19v1M5.070 8l.870.500M18.060 15.500l.870.500M5.070 16l.870-.500M18.060 8.500l.870-.500"/></symbol>
+  <symbol id="i-exit" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v6.500H9a1.500 1.500 0 0 0 0 3h4V20a1 1 0 0 1-1 1 9 9 0 0 1 0-18z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15.500 12H21m-2.500-2.800L21.200 12l-2.700 2.800"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="8" r="4.200"/><path d="M12 14c4.700 0 8 2.600 8 5.400 0 1-.8 1.600-1.800 1.600H5.800C4.800 21 4 20.400 4 19.400 4 16.600 7.300 14 12 14z"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" d="M11 3.500a7.500 7.500 0 1 1 0 15 7.500 7.500 0 0 1 0-15zM16.500 16.500 20.500 20.500"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500a6 6 0 0 1 6 6v3.700l1.500 2.800a1.400 1.400 0 0 1-1.200 2H5.700a1.400 1.400 0 0 1-1.200-2L6 12.200V8.500a6 6 0 0 1 6-6zM9.300 18.700h5.400a2.700 2.700 0 0 1-5.400 0z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m14.500 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9.500 6 6 6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m6 9.500 6 6 6-6"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><rect x="3.800" y="5" width="16.400" height="15.500" rx="4"/><path d="M8 3v4M16 3v4M4 10.500h16"/></g><circle cx="12" cy="15.500" r="1.800" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5.500v13M5.500 12h13"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5.500 12h13"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.700" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.700"/><path d="M12 7v5l3.300 2"/></g></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" d="m16.500 3.500 3 3-3 3M4.500 11.500v-1a4 4 0 0 1 4-4h11M7.500 20.500l-3-3 3-3M19.500 12.500v1a4 4 0 0 1-4 4h-11"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><path fill="currentColor" d="M5 17a7 7 0 0 1 14 0z"/><path stroke="currentColor" stroke-width="2.200" stroke-linecap="round" d="M12 3.500v2.500M3.800 7.800l1.800 1.700M20.200 7.800l-1.800 1.700M2.500 20.500h19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20 15A9 9 0 1 1 9.800 3.200a7.300 7.300 0 0 0 10.200 11.800zM17.500 2.500l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.500a4 4 0 0 0 6 .4l2.800-2.800a4 4 0 0 0-5.700-5.700L12 6.500"/><path d="M14 10.500a4 4 0 0 0-6-.4l-2.800 2.800a4 4 0 0 0 5.700 5.700l1.100-1.100"/></g></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- Left rail -->
+  <aside class="rail">
+    <!-- Logo: a sun over the ocean. Same colors in every theme (set in styles.css). -->
+    <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="Dawn logo">
+      <path d="M6 20a14 14 0 0 1 28 0z"/>
+      <g class="ocean"><rect x="6" y="23" width="28" height="5" rx="2.5"/><rect x="12" y="31" width="16" height="5" rx="2.5"/></g>
+    </svg>
+
+    <nav class="rail-group" id="rail-main" aria-label="Main">
+      <button class="rail-btn" data-view="dashboard" title="Dashboard" aria-label="Dashboard"><svg><use href="#i-grid"/></svg></button>
+      <button class="rail-btn" data-view="calendar" title="Calendar" aria-label="Calendar"><svg><use href="#i-calendar"/></svg></button>
+      <button class="rail-btn" data-view="mail" title="Mail" aria-label="Mail"><svg><use href="#i-mail"/></svg></button>
+      <button class="rail-btn" data-view="todo" title="Projects" aria-label="Projects"><svg><use href="#i-todo"/></svg></button>
+      <button class="rail-btn" data-view="habits" title="Habits" aria-label="Habits"><svg><use href="#i-flame"/></svg></button>
+      <button class="rail-btn" data-view="finance" title="Finance" aria-label="Finance"><svg><use href="#i-dollar"/></svg></button>
+      <button class="rail-btn" id="types-btn" popovertarget="types" title="Event types" aria-label="Event types"><svg><use href="#i-list"/></svg></button>
+    </nav>
+
+    <div class="rail-group rail-foot">
+      <button class="rail-btn" id="settings-btn" popovertarget="settings" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+      <button class="rail-btn" id="signout-btn" title="Sign out" aria-label="Sign out"><svg><use href="#i-exit"/></svg></button>
+      <button class="rail-btn avatar" id="avatar-btn" title="Profile" aria-label="Profile"><svg><use href="#i-user"/></svg></button>
+    </div>
+  </aside>
+
+  <!-- Header -->
+  <header class="top">
+    <div class="greeting">
+      <h1 id="greeting"></h1>
+      <p id="agenda-line"></p>
+    </div>
+    <div class="top-tools">
+      <div class="search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="Search events" aria-label="Search events" autocomplete="off">
+        <div id="search-results" class="float" hidden></div>
+      </div>
+      <button class="bell" id="bell-btn" popovertarget="notifications" title="Notifications" aria-label="Notifications"><svg><use href="#i-bell"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Calendar view -->
+  <main class="panel" id="view-calendar">
+    <section class="month" aria-label="Month">
+      <div class="month-head">
+        <div class="picker"><button class="picker-btn" id="month-btn"><span></span><svg><use href="#i-down"/></svg></button></div>
+        <div class="picker"><button class="picker-btn" id="year-btn"><span></span><svg><use href="#i-down"/></svg></button></div>
+        <div class="arrows">
+          <button class="round" id="month-prev" title="Previous month" aria-label="Previous month"><svg><use href="#i-left"/></svg></button>
+          <button class="round" id="month-next" title="Next month" aria-label="Next month"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="weekdays" id="weekdays" aria-hidden="true"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="day" aria-label="Scheduled">
+      <div class="day-head">
+        <div>
+          <h2>Scheduled</h2>
+          <p id="day-label" aria-live="polite"></p>
+        </div>
+        <div class="arrows">
+          <button class="round" id="day-today" title="Go to today" aria-label="Go to today"><svg><use href="#i-today"/></svg></button>
+          <button class="round" id="day-prev" title="Previous day" aria-label="Previous day"><svg><use href="#i-left"/></svg></button>
+          <button class="round" id="day-next" title="Next day" aria-label="Next day"><svg><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="day-list" id="day-list"></div>
+      <button class="primary day-add" id="day-add"><svg><use href="#i-plus"/></svg>Add event</button>
+    </section>
+  </main>
+
+  <!-- Dashboard: a clock, today and the next two days, then today's habits -->
+  <main class="panel" id="view-dashboard" hidden>
+    <div class="dash">
+      <section class="clock" aria-label="Clock">
+        <p class="clock-time"><svg id="clock-sky" aria-hidden="true"><use/></svg><span id="clock-time"></span><small id="clock-half"></small></p>
+        <p id="clock-date"></p>
+      </section>
+      <div class="soon" id="soon"></div>
+      <section class="soon-day dash-habits" aria-labelledby="dash-habits-title">
+        <div class="soon-head">
+          <b id="dash-habits-title">Habits</b>
+          <small id="dash-habits-count" role="status"></small>
+          <p class="dash-streak" id="dash-streak"><svg aria-hidden="true"><use href="#i-flame"/></svg><span></span></p>
+        </div>
+        <ul class="tasks" id="dash-habits"></ul>
+        <p class="soon-empty" id="dash-habits-empty">No habits yet. The ones you add on the Habits page show up here.</p>
+      </section>
+    </div>
+  </main>
+
+  <!-- Projects ("todo" in the code): each with its own checklist and progress meter -->
+  <main class="panel" id="view-todo" hidden>
+    <div class="todo">
+      <div class="todo-head">
+        <div>
+          <h2>Projects</h2>
+          <p id="todo-count" role="status"></p>
+        </div>
+        <form class="todo-new" id="project-form" novalidate autocomplete="off">
+          <input id="project-name" class="field" placeholder="Name a new project" aria-label="New project" maxlength="60" spellcheck="true">
+          <button type="submit" class="primary"><svg><use href="#i-plus"/></svg>Add project</button>
+        </form>
+      </div>
+      <div class="projects" id="projects"></div>
+      <p class="todo-empty" id="todo-empty">No projects yet. Name one above, then fill it with the things you need to do.</p>
+    </div>
+  </main>
+
+  <!-- Habits: a daily checklist, with one streak for doing at least one of them a day -->
+  <main class="panel" id="view-habits" hidden>
+    <div class="todo">
+      <div class="todo-head">
+        <div>
+          <h2>Habits</h2>
+          <p id="habit-count" role="status"></p>
+        </div>
+        <form class="todo-new" id="habit-form" novalidate autocomplete="off">
+          <input id="habit-name" class="field" placeholder="Name a new habit" aria-label="New habit" maxlength="60" spellcheck="true">
+          <button type="submit" class="primary"><svg><use href="#i-plus"/></svg>Add habit</button>
+        </form>
+        <div class="streak" id="streak" role="status" hidden>
+          <svg aria-hidden="true"><use href="#i-flame"/></svg>
+          <p><b id="streak-days"></b><small id="streak-note"></small></p>
+        </div>
+      </div>
+      <div class="meter" id="habit-meter" role="progressbar" aria-label="Habits done today" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <ul class="tasks habits" id="habits"></ul>
+      <button class="habit-switch" id="habit-switch"></button>
+      <p class="todo-empty" id="habit-empty">No habits yet. Name one above, like "Drink water" or "Stretch", then check it off each day.</p>
+    </div>
+  </main>
+
+  <!-- Finance: built from the $ amounts in event notes, plus hours worked -->
+  <main class="panel" id="view-finance" hidden>
+    <div class="dash">
+      <div class="fin-head">
+        <h2>Finance</h2>
+        <p>Picked up from the $ amounts in your event notes</p>
+      </div>
+      <section class="soon-day cash" id="cash" aria-label="Your money"></section>
+      <section class="soon-day cash" id="cash-weeks" aria-label="Your money over the next 2 weeks" hidden></section>
+      <div class="fin-tiles" id="fin-tiles"></div>
+      <div class="fin-cols">
+        <section class="soon-day" aria-labelledby="fin-next-title">
+          <div class="soon-head"><b id="fin-next-title">Next 30 days</b><small id="fin-next-total"></small></div>
+          <div id="fin-next"></div>
+          <p class="soon-empty" id="fin-next-empty">Nothing coming up. Open an event in the Calendar and put an amount like $45 in its note.</p>
+        </section>
+        <div class="fin-side">
+        <section class="soon-day" id="work" aria-label="Work hours"></section>
+        <section class="soon-day" aria-labelledby="fin-subs-title">
+          <div class="soon-head"><b id="fin-subs-title">Subscriptions</b><small id="fin-subs-total"></small></div>
+          <div id="fin-subs"></div>
+          <p class="soon-empty" id="fin-subs-empty">None yet. Open an event in the Calendar and turn on Subscription.</p>
+        </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Blank pages for the other rail buttons -->
+  <main class="panel blank" id="view-blank" hidden>
+    <svg id="blank-icon"><use/></svg>
+    <h2 id="blank-title"></h2>
+    <p>This page is empty for now.</p>
+  </main>
+</div>
+
+<!-- Event editor -->
+<dialog id="editor" aria-label="Event">
+  <form id="editor-form" novalidate autocomplete="off">
+    <div class="ed-head">
+      <input id="ed-title" class="ed-title" placeholder="Event name" aria-label="Event name" maxlength="80" spellcheck="true">
+      <button type="button" class="icon-btn" id="ed-close" title="Close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <p class="error" id="ed-error" role="alert" hidden></p>
+
+    <!-- Only shown for events that already repeat -->
+    <div class="segment" id="ed-scope" role="group" aria-label="What to change" hidden>
+      <button type="button" data-scope="one">Only this day</button>
+      <button type="button" data-scope="all">Every repeat</button>
+    </div>
+
+    <div class="ed-body">
+      <label for="ed-date" id="ed-date-label">Date</label>
+      <input id="ed-date" class="field" type="date">
+
+      <label for="ed-type">Type</label>
+      <div>
+        <div class="picker"><button type="button" class="field type-btn" id="ed-type"><i class="dot"></i><span></span><svg><use href="#i-down"/></svg></button></div>
+        <small class="hint" id="ed-type-hint" role="status" hidden>Changes every connected day.</small>
+      </div>
+
+      <label for="ed-allday">All day</label>
+      <div class="switch-row">
+        <input type="checkbox" role="switch" class="switch" id="ed-allday">
+        <label class="sub-row" id="ed-sub-row">Subscription<input type="checkbox" role="switch" class="switch" id="ed-sub"></label>
+        <small class="hint" id="ed-sub-hint" role="status"></small>
+      </div>
+
+      <div class="ed-row" id="ed-hours-row">
+      <span class="ed-label">Hour</span>
+      <div class="hours">
+        <div class="stepper">
+          <button type="button" data-step="start" data-dir="-1" aria-label="Start earlier"><svg><use href="#i-left"/></svg></button>
+          <input id="ed-start" aria-label="Start time" maxlength="8">
+          <button type="button" data-step="start" data-dir="1" aria-label="Start later"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <div class="stepper">
+          <button type="button" data-step="end" data-dir="-1" aria-label="End earlier"><svg><use href="#i-left"/></svg></button>
+          <input id="ed-end" aria-label="End time" maxlength="8">
+          <button type="button" data-step="end" data-dir="1" aria-label="End later"><svg><use href="#i-right"/></svg></button>
+        </div>
+        <small class="hint" id="ed-overnight" role="status" hidden></small>
+      </div>
+      </div>
+
+      <div class="ed-row" id="ed-repeat-row">
+        <label for="ed-repeat">Repeat</label>
+        <div class="picker"><button type="button" class="field type-btn" id="ed-repeat"><span></span><svg><use href="#i-down"/></svg></button></div>
+      </div>
+
+      <!-- For the plain repeats. A custom one sets its end in its own box. -->
+      <div class="ed-row" id="ed-until-row">
+        <span class="ed-label">Ends</span>
+        <div>
+          <div class="segment" id="ed-ends" role="group" aria-label="When it stops repeating">
+            <button type="button" data-ends="">Never</button>
+            <button type="button" data-ends="date">On a date</button>
+          </div>
+          <input id="ed-until" class="field" type="date" aria-label="Last day it can repeat">
+        </div>
+      </div>
+
+      <label for="ed-note">Note</label>
+      <input id="ed-note" class="field" placeholder="Add note" maxlength="200" spellcheck="true">
+
+      <!-- Only while the note has a $ amount -->
+      <div class="ed-row" id="ed-money-row" hidden>
+        <span class="ed-label">Finance</span>
+        <div>
+          <div class="segment" id="ed-money" role="group" aria-label="Which way the money goes">
+            <button type="button" data-money="out">Money out</button>
+            <button type="button" data-money="in">Money in</button>
+          </div>
+          <small class="hint" id="ed-money-hint" role="status"></small>
+        </div>
+      </div>
+
+      <label for="ed-link">Link</label>
+      <input id="ed-link" class="field" placeholder="Add link" inputmode="url">
+    </div>
+
+    <div class="ed-foot">
+      <button type="button" class="quiet" id="ed-delete">Delete</button>
+      <button type="button" class="quiet" id="ed-copy" title="Copy this event to other days">Copy</button>
+      <button type="submit" class="primary" id="ed-save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Opens from Repeat > Custom -->
+<dialog id="custom" aria-labelledby="cu-title">
+  <form id="custom-form" novalidate autocomplete="off">
+    <h2 id="cu-title">Custom repeat</h2>
+    <p class="error" id="cu-error" role="alert" hidden></p>
+
+    <div class="cu-line">
+      <span>Repeat every</span>
+      <div class="num">
+        <input id="cu-every" inputmode="numeric" maxlength="2" aria-label="How many">
+        <div><button type="button" data-num="cu-every" data-by="1" aria-label="More"><svg><use href="#i-down"/></svg></button><button type="button" data-num="cu-every" data-by="-1" aria-label="Fewer"><svg><use href="#i-down"/></svg></button></div>
+      </div>
+      <div class="picker"><button type="button" class="field type-btn" id="cu-unit" aria-label="Days, weeks, months or years"><span></span><svg><use href="#i-down"/></svg></button></div>
+    </div>
+
+    <div id="cu-days-row">
+      <h3>Repeat on</h3>
+      <div class="day-picks" id="cu-days" role="group" aria-label="Days it repeats on"></div>
+    </div>
+
+    <h3>Ends</h3>
+    <div class="cu-ends" role="radiogroup" aria-label="When it stops repeating">
+      <label><input type="radio" name="cu-ends" value="never">Never</label><span></span>
+      <label><input type="radio" name="cu-ends" value="on">On</label>
+      <input id="cu-until" class="field" type="date" aria-label="Last day it can repeat">
+      <label><input type="radio" name="cu-ends" value="after">After</label>
+      <div class="num">
+        <input id="cu-count" inputmode="numeric" maxlength="3" aria-label="How many times in total"><span id="cu-times">times</span>
+        <div><button type="button" data-num="cu-count" data-by="1" aria-label="More"><svg><use href="#i-down"/></svg></button><button type="button" data-num="cu-count" data-by="-1" aria-label="Fewer"><svg><use href="#i-down"/></svg></button></div>
+      </div>
+    </div>
+
+    <div class="cu-foot">
+      <button type="button" class="quiet" id="cu-cancel">Cancel</button>
+      <button type="submit" class="primary">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Settings -->
+<div id="settings" class="float settings" popover aria-label="Settings">
+  <h2>Settings</h2>
+  <button class="set-account" id="set-account"></button>
+  <label for="set-name">Your name</label>
+  <input id="set-name" class="field" placeholder="Shown in the greeting" maxlength="30" autocomplete="off">
+  <span class="ed-label" id="theme-label">Color</span>
+  <div class="themes" id="themes" role="group" aria-labelledby="theme-label"></div>
+</div>
+
+<!-- Event types -->
+<div id="types" class="float types" popover aria-label="Event types">
+  <h2>Event types</h2>
+  <p>Type what each color means to you.</p>
+  <div id="type-list" class="type-list"></div>
+  <button class="primary" id="types-done">Done</button>
+</div>
+
+<div id="notifications" class="float notifications" popover>
+  <h2>Notifications</h2>
+  <p>Nothing here yet.</p>
+</div>
+
+<!-- Account: account.js fills this in -->
+<dialog id="account" aria-labelledby="account-title"></dialog>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="app.js"></script>
+<script src="cloud.js"></script>
+<script src="account.js"></script>
+</body>
+</html>

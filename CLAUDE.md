@@ -1,0 +1,25 @@
+# Dawn
+
+A personal calendar app, live at https://dawn-bfa3d.web.app (Firebase project `dawn-bfa3d`, free plan). Plain HTML, CSS and JavaScript: no build step and no packages. It also has to work when `index.html` is opened straight from a folder (`file://`), so scripts are classic scripts, not modules.
+
+## Files
+- `index.html`: the page, icons and windows
+- `styles.css`: colors for each theme are at the top
+- `app.js`: every page (Dashboard, Calendar, Projects, Habits, Finance) and how data is saved
+- `cloud.js`: the only file that talks to Firebase (accounts and storage)
+- `account.js`: the account window, and merging changes between devices
+- `sw.js`: opens the app offline. Add any new file to `FILES` here.
+- `firestore.rules`: each account can only open its own calendar. Never loosen this.
+
+## Rules for changes
+- Data is saved in `localStorage` under `calendar-app.v1`, and synced when signed in. Never rename or drop saved fields. A new top-level field has to be added to `fit()` and to the empty calendar at the end of `load()`.
+- Money is whole cents, times are minutes after midnight, dates are `YYYY-MM-DD`. An event past midnight belongs to the day it starts, with an `end` above 1440.
+- Check both a computer size and a phone size (about 390 px wide), and check that nothing scrolls sideways.
+- Times are shown as AM/PM. Weeks in Finance run Monday to Sunday. The calendar starts in 2026.
+- The sun in the logo stays yellow and the two lines stay blue in every theme.
+- Never put personal data, passwords or private keys in these files. The Firebase values in `cloud.js` are meant to be public.
+
+## Talking with the owner
+- Use plain, friendly language, not technical terms. They call the cards "widgets".
+- Never just list options. Always recommend one and say why.
+- End every answer with a "What's Next" section that lists the exact next step.
