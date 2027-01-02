@@ -12,7 +12,7 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   const font = /^(fonts\.(googleapis|gstatic)|www\.gstatic)\.com$/.test(url.hostname);   // and the Firebase files
-  if (e.request.method !== "GET" || (url.origin !== location.origin && !font)) return;
+  if (e.request.method !== "GET" || (url.origin !== location.origin && !font) || url.pathname.endsWith(".exe")) return;
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {

@@ -758,7 +758,7 @@ html[data-theme="neon"] #editor::backdrop { background: rgb(14 0 48 / .5); }
 .themes button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--pop-now), 0 0 0 5px #fff; }
 .settings { --pop-now: var(--pop); }
 .set-install { margin-top: 18px; }
-.set-install .set-account { margin-bottom: 0; }
+.set-install .set-account { margin-bottom: 0; color: inherit; text-decoration: none; }
 .set-install .hint { margin-top: 8px; color: var(--soft); }
 .notifications { position: fixed; inset: 86px 26px auto auto; margin: 0; width: 260px; padding: 18px; }
 .notifications p { color: var(--soft); }

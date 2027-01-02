@@ -362,8 +362,9 @@
   <input id="set-name" class="field" placeholder="Shown in the greeting" maxlength="30" autocomplete="off">
   <span class="ed-label" id="theme-label">Color</span>
   <div class="themes" id="themes" role="group" aria-labelledby="theme-label"></div>
-  <!-- Hidden once DAWN is open as an app -->
+  <!-- Hidden once DAWN is open as an app. Windows gets the file to download, anything else the browser's own install. -->
   <div class="set-install" id="set-install">
+    <a class="set-account" id="download-btn" href="https://rainb00ts.github.io/dawn/DAWN-Setup.exe" download hidden><span>Download DAWN for Windows</span><small>A small file that installs the app</small></a>
     <button class="set-account" id="install-btn"><span>Install DAWN</span><small>Opens in its own window, even offline</small></button>
     <small class="hint" id="install-hint" role="status" hidden></small>
   </div>

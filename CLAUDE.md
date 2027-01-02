@@ -9,6 +9,7 @@ A calendar app, live at https://rainb00ts.github.io/dawn/. GitHub Pages publishe
 - `cloud.js`: the only file that talks to Firebase (accounts and storage)
 - `account.js`: the account window, and merging changes between devices
 - `sw.js`: opens the app offline. Add any new file to `FILES` here.
+- `DAWN-Setup.exe`: the Windows app's setup file, downloaded from Settings. The app is a window onto the live address, so it only needs rebuilding when the window itself changes. Its source is on the owner's computer, in `Documents\Claude\Dawn-windows`. Never rename or delete it.
 - `firestore.rules`: each account can only open its own calendar. Never loosen this.
 
 ## Rules for changes

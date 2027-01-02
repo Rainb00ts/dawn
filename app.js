@@ -2087,11 +2087,18 @@ $("set-name").value = data.settings.name;
 $("set-name").oninput = (e) => { data.settings.name = e.target.value; save(); renderHeader(); };
 $("settings").addEventListener("beforetoggle", applySettings);
 
-/* Installing: Edge and Chrome hand over their own install window, which the button opens.
+/* Installing. On Windows the button downloads DAWN-Setup.exe, whose app adds DAWN-App to the browser's name.
+   On other devices, Edge and Chrome hand over their own install window, which the button opens.
    Anywhere else, the button says how to get it. */
 let installer = null;
 const asApp = matchMedia("(display-mode: standalone)");
-function showInstall() { $("set-install").hidden = asApp.matches || navigator.standalone === true; }
+const onWindows = /Windows NT/.test(navigator.userAgent);
+function showInstall() {
+  $("set-install").hidden = asApp.matches || navigator.standalone === true || /DAWN-App/.test(navigator.userAgent);
+  $("download-btn").hidden = !onWindows;
+  $("install-btn").hidden = onWindows;
+}
+$("download-btn").onclick = () => installHint("When it's downloaded, open DAWN-Setup.exe. If Windows says it protected your PC, press More info, then Run anyway. It says that about new apps it hasn't seen before.");
 function installHint(text) { $("install-hint").textContent = text; $("install-hint").hidden = !text; }
 function howToInstall() {
   if (/iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return "In Safari, press Share, then Add to Home Screen.";
