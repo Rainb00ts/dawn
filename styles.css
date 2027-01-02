@@ -866,8 +866,9 @@ html[data-theme="neon"] #editor::backdrop { background: rgb(14 0 48 / .5); }
   .chips { flex-direction: row; gap: 3px; margin: 0; }
   .chip { width: auto; height: 7px; padding: 0; background: none; pointer-events: none; }
   .chip span, .chip.more { display: none; }
-  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px rgb(0 0 0 / .55); }
-  .chip.to-do i { width: 7px; height: 7px; background: #0b1b33; }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
+  .chip.to-do i { width: 7px; height: 7px; background: none; }
+  .cell.today .chip.to-do i { border-color: var(--on-today); }
   .day { padding: 20px 16px; }
   .hours { grid-template-columns: 1fr; gap: 8px; }
   .toast { bottom: 88px; }
