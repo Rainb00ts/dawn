@@ -5,10 +5,6 @@
    pop         solid background for popups
    The rest have plain defaults in html below; Navy and Neon set their own. */
 [data-theme="navy"]   { --accent: #f2653a; --ink: #071527; --top: #0b1b33; --bottom: #071324; --pop: #172a48; }
-[data-theme="jade"]   { --accent: #2cc295; --ink: #04211a; --top: #1d2425; --bottom: #1f3d37; --pop: #1f2a2a; }
-[data-theme="ember"]  { --accent: #ff8f54; --ink: #2c1206; --top: #262120; --bottom: #47302a; --pop: #2d2624; }
-[data-theme="violet"] { --accent: #a992ff; --ink: #160d33; --top: #22212b; --bottom: #373057; --pop: #282635; }
-[data-theme="blue"]   { --accent: #3b9ff5; --ink: #04182b; --top: #232836; --bottom: #274260; --pop: #242c3b; }
 
 html {
   color-scheme: dark;

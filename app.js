@@ -56,7 +56,7 @@ const HOLIDAYS = [
 ];
 
 // Colors themselves live at the top of styles.css
-const THEMES = { navy: "Navy and orange", neon: "Neon", jade: "Jade", ember: "Ember", violet: "Violet", blue: "Blue" };
+const THEMES = { navy: "Navy and orange", neon: "Neon" };
 
 /* ---------- Helpers ---------- */
 
