@@ -2087,6 +2087,27 @@ $("set-name").value = data.settings.name;
 $("set-name").oninput = (e) => { data.settings.name = e.target.value; save(); renderHeader(); };
 $("settings").addEventListener("beforetoggle", applySettings);
 
+/* Installing: Edge and Chrome hand over their own install window, which the button opens.
+   Anywhere else, the button says how to get it. */
+let installer = null;
+const asApp = matchMedia("(display-mode: standalone)");
+function showInstall() { $("set-install").hidden = asApp.matches || navigator.standalone === true; }
+function installHint(text) { $("install-hint").textContent = text; $("install-hint").hidden = !text; }
+function howToInstall() {
+  if (/iPhone|iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) return "In Safari, press Share, then Add to Home Screen.";
+  if (navigator.userAgentData && location.protocol === "https:") return "If DAWN is already installed, open it from your apps. If not, look for Install in your browser's menu.";
+  return "Open rainb00ts.github.io/dawn in Edge or Chrome, then press Install DAWN there.";
+}
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installer = e; installHint(""); });
+addEventListener("appinstalled", () => { installer = null; installHint("DAWN is installed. You can open it from your apps."); });
+asApp.addEventListener("change", showInstall);
+$("install-btn").onclick = () => {
+  if (!installer) { installHint(howToInstall()); return; }
+  installer.prompt();
+  installer = null;   // each one only works once. The browser sends another if it's turned down.
+};
+showInstall();
+
 
 /* ---------- Toast ---------- */
 

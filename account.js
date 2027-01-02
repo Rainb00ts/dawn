@@ -451,7 +451,7 @@ async function arrived() {
 }
 
 const VIEWS = {
-  welcome: () => ["Welcome to Dawn",
+  welcome: () => ["Welcome to DAWN",
     el("p", {}, "Create an account to see the same calendar on your phone and computer. You can also use it without one."),
     el("button", { type: "button", class: "primary", onclick: () => openAccount("up") }, "Create account"),
     el("button", { type: "button", class: "quiet", onclick: () => openAccount("in") }, "Sign in"),

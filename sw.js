@@ -5,7 +5,7 @@ const FILES = ["./", "styles.css", "app.js", "cloud.js", "account.js", "manifest
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
-// Other apps can share this web address, so only Dawn's own old copies are cleared.
+// Other apps can share this web address, so only DAWN's own old copies are cleared.
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith("calendar-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });

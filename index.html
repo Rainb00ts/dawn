@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dawn</title>
+<title>DAWN</title>
 <meta name="theme-color" content="#0b1b33">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Dawn">
+<meta name="apple-mobile-web-app-title" content="DAWN">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23FFC93C' d='M6 20a14 14 0 0 1 28 0z'/%3E%3Cg fill='%231E88E5'%3E%3Crect x='6' y='23' width='28' height='5' rx='2.5'/%3E%3Crect x='12' y='31' width='16' height='5' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -54,7 +54,7 @@
   <!-- Left rail -->
   <aside class="rail">
     <!-- Logo: a sun over the ocean. Same colors in every theme (set in styles.css). -->
-    <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="Dawn logo">
+    <svg class="logo" viewBox="0 0 40 40" role="img" aria-label="DAWN logo">
       <path d="M6 20a14 14 0 0 1 28 0z"/>
       <g class="ocean"><rect x="6" y="23" width="28" height="5" rx="2.5"/><rect x="12" y="31" width="16" height="5" rx="2.5"/></g>
     </svg>
@@ -362,6 +362,11 @@
   <input id="set-name" class="field" placeholder="Shown in the greeting" maxlength="30" autocomplete="off">
   <span class="ed-label" id="theme-label">Color</span>
   <div class="themes" id="themes" role="group" aria-labelledby="theme-label"></div>
+  <!-- Hidden once DAWN is open as an app -->
+  <div class="set-install" id="set-install">
+    <button class="set-account" id="install-btn"><span>Install DAWN</span><small>Opens in its own window, even offline</small></button>
+    <small class="hint" id="install-hint" role="status" hidden></small>
+  </div>
 </div>
 
 <!-- Event types -->
