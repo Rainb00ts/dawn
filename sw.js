@@ -16,7 +16,9 @@ self.addEventListener("fetch", (e) => {
   e.respondWith((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const fresh = await fetch(e.request);
+      // Ask for the newest file, where a browser would otherwise use its own copy for a while
+      const own = url.origin === location.origin && e.request.mode !== "navigate";
+      const fresh = await fetch(e.request, own ? { cache: "no-cache" } : undefined);
       if (fresh.ok || fresh.type === "opaque") cache.put(e.request, fresh.clone());
       return fresh;
     } catch (error) {

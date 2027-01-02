@@ -2100,6 +2100,78 @@ function toast(text, action, onAction, ms = 6000) {
   if (ms) toastTimer = setTimeout(() => { box.hidden = true; }, ms);   // 0 keeps it up until hidden
 }
 
+/* ---------- Pull down to refresh (touch screens) ----------
+   Loads the newest version of the app and, when signed in, what changed on other devices. */
+
+const BACK_TO = "dawn-back-to";   // the page you were on, kept only until the app has loaded again
+const PULL_READY = 64;            // how far down the circle has to come before letting go refreshes
+
+// Text that isn't saved yet, which loading again would lose
+function halfTyped() {
+  if (editingTask || document.activeElement.matches("textarea")) return true;
+  return [...document.querySelectorAll("form .field")].some((f) => f.value && !f.closest("dialog"));
+}
+function refresh() {
+  document.activeElement.blur();   // boxes that save when you leave them
+  const view = document.querySelector("[data-view][aria-current]")?.dataset.view;
+  try { sessionStorage.setItem(BACK_TO, JSON.stringify({ view, viewYear, viewMonth, selected })); } catch { /* opens on the calendar instead */ }
+  location.reload();
+}
+function goBackTo() {
+  let was = null;
+  try { was = JSON.parse(sessionStorage.getItem(BACK_TO)); sessionStorage.removeItem(BACK_TO); } catch { /* start as usual */ }
+  if (!was || ![...document.querySelectorAll("[data-view]")].some((b) => b.dataset.view === was.view)) return "calendar";
+  ({ viewYear, viewMonth, selected } = was);
+  return was.view;
+}
+
+if (matchMedia("(pointer: coarse)").matches) {
+  const circle = $("pull");
+  let pull = null;   // { x, y, on, by } while a finger is down that could be pulling
+  const place = (by) => {
+    circle.style.translate = `0 ${by}px`;
+    circle.firstElementChild.style.rotate = `${by * 3}deg`;
+    circle.classList.toggle("ready", by >= PULL_READY);
+  };
+  const letGo = () => { pull = null; circle.classList.remove("on"); place(0); };
+
+  document.addEventListener("touchstart", (e) => {
+    if (pull) letGo();
+    if (e.touches.length > 1 || scrollY > 0 || circle.classList.contains("going")) return;
+    if (arranging || placing || document.querySelector("dialog[open], :popover-open") || e.target.closest(".rail")) return;
+    for (let n = e.target; n instanceof Element; n = n.parentElement) if (n.scrollTop > 0) return;   // a list inside the page has its own scrolling
+    pull = { x: e.touches[0].clientX, y: e.touches[0].clientY, on: false, by: 0 };
+  }, { passive: true });
+  document.addEventListener("touchmove", (e) => {
+    if (!pull) return;
+    const down = e.touches[0].clientY - pull.y, across = Math.abs(e.touches[0].clientX - pull.x);
+    if (!pull.on) {
+      if (Math.max(Math.abs(down), across) < 8) return;   // still just a tap
+      if (down < across) { pull = null; return; }         // going up or sideways
+      pull.on = true;
+      circle.classList.add("on");
+    }
+    if (e.cancelable) e.preventDefault();
+    pull.by = clamp(down / 2, 0, 96);
+    place(pull.by);
+  }, { passive: false });
+  document.addEventListener("touchend", () => {
+    if (!pull) return;
+    const go = pull.by >= PULL_READY;
+    if (go && !halfTyped()) {
+      pull = null;
+      circle.classList.remove("on");
+      circle.classList.add("going");
+      place(PULL_READY);
+      setTimeout(refresh, 400);   // long enough to see it happen
+      return;
+    }
+    letGo();
+    if (go) toast("Finish or clear what you're typing first, then pull down again.");
+  });
+  document.addEventListener("touchcancel", () => { if (pull) letGo(); });
+}
+
 /* ---------- Start ---------- */
 
 $("weekdays").append(...DAYS.map((d) => el("span", {}, d)));
@@ -2144,7 +2216,7 @@ function addHolidays() {
 
 applySettings();
 addHolidays();
-showView("calendar");
+showView(goBackTo());
 render();
 save();
 
